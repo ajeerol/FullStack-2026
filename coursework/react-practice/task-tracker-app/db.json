@@ -1,0 +1,17 @@
+{
+  "tasks": [
+    {
+      "text": "Test task",
+      "day": "Today",
+      "reminder": true,
+      "id": "2GiG1P1MS9A"
+    },
+    {
+      "text": "Second task",
+      "day": "Tomorrow",
+      "reminder": true,
+      "id": "yqTXgjKieEA"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
