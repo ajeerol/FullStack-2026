@@ -1,5 +1,12 @@
 import {useState, useEffect} from 'react'
 import {FaSignInAlt} from 'react-icons/fa'
+import { useNavigate } from 'react-router-dom'
+import { useSelector } from 'react-redux'
+import { login, reset } from '../features/auth/authSlice'
+import { useAppDispatch } from '../app/hooks'
+import { toast } from 'react-toastify'
+import { Spinner } from '../components/Spinner'
+
 
 export function Login() {
     const [formData, setFormData] = useState({
@@ -9,15 +16,51 @@ export function Login() {
     
     const { email, password } = formData
 
-    const onChange = (e: { target: { name: any; value: any } }) => {
+    const navigate = useNavigate()
+    const dispatch = useAppDispatch();
+
+  
+    const {user, isLoading, isError, isSuccess, message} = useSelector((
+        state: any) => state.auth
+    )
+
+    useEffect(() => {
+            if (isError) {
+                toast.error(message)
+            }
+    
+            if (isSuccess || user) {
+                navigate('/')
+            }
+    
+            dispatch(reset())
+    
+    }, [user, isError, isSuccess, message, navigate, dispatch]);
+
+
+    // stackoverflow.com/questions/70043668/react-typescript-input-onchange-event-type
+    // and Copilot suggested ChangeEvent as FormEvent was depricated
+    const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData((prevState) => ({
             ...prevState,
             [e.target.name]: e.target.value
         }))
     }
 
-    const onSubmit = (e: { preventDefault: () => void }) => {
-      
+    const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => { 
+        e.preventDefault() 
+        
+        const userData = {
+            email,
+            password
+        }
+
+        dispatch(login(userData))
+    }
+
+    // Show spinner if state = isLoading
+    if (isLoading) {
+        return <Spinner />
     }
 
     return <>

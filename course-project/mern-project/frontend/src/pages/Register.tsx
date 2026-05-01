@@ -1,5 +1,13 @@
-import {useState, useEffect, SubmitEventHandler} from 'react'
-import {FaUser} from 'react-icons/fa'
+import { useState, useEffect } from 'react'
+import { useSelector } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import { FaUser } from 'react-icons/fa'
+import { Spinner } from '../components/Spinner'
+import { register, reset } from '../features/auth/authSlice'
+import { useAppDispatch } from '../app/hooks'
+
+
 
 export function Register() {
     const [formData, setFormData] = useState({
@@ -10,6 +18,27 @@ export function Register() {
     })
     
     const { name, email, password, password2 } = formData
+
+    const navigate = useNavigate()
+    const dispatch = useAppDispatch();
+
+  
+    const {user, isLoading, isError, isSuccess, message} = useSelector((
+        state: any) => state.auth
+    )
+        
+    useEffect(() => {
+        if (isError) {
+            toast.error(message)
+        }
+
+        if (isSuccess || user) {
+            navigate('/')
+        }
+
+        dispatch(reset())
+
+    }, [user, isError, isSuccess, message, navigate, dispatch])
 
     // stackoverflow.com/questions/70043668/react-typescript-input-onchange-event-type
     // and Copilot suggested ChangeEvent as FormEvent was depricated
@@ -24,7 +53,22 @@ export function Register() {
     //react.dev/learn/typescript that introduced SynteticEvent as the base type of all events
     const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => { 
         e.preventDefault() 
+
+       if (password !== password2) {
+            toast.error('Password so not match')
+        } else {
+            const userData = {
+                name,
+                email, 
+                password
+            }
+            dispatch(register(userData)) 
+        }    
     }
+
+    if (isLoading) {
+        return <Spinner />
+    } 
 
     return <>
         <section className='heading'>

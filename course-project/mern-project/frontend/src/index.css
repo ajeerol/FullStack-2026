@@ -74,9 +74,20 @@ li {
   line-height: 2.0;
 }
 
-h1 {
+h1, h2, h3 {
   font-weight: 500;
   margin-bottom: 15px;
+  
+}
+
+h2 {
+  margin-top: 5px;
+  font-size: 20px;
+}
+
+h3 {
+  margin-top: 5px;
+  font-size: 16px;
 }
 
 .container {
@@ -107,11 +118,20 @@ h1 {
   margin-left: 20px;
 }
 
-.header ul li a{
+.header ul li a {
   display: flex;
   align-items: center;
 }
 
+.header ul li a svg {
+  margin-right: 5px;
+}
+
+.form-group label {
+  text-align: left;
+  display: block;
+  margin: 0 0 5px 3px;
+}
 
 .heading {
   font-family: 2rem;
@@ -131,6 +151,74 @@ h1 {
   margin: 0 auto;
 }
 
-.btn {
-  width: 165px;
+.btn-block {
+  width: 100%;
+  margin-bottom: 15px;
 }
+
+.btn {
+  padding: 10px 15px;
+  background:whitesmoke;
+  color:#08060d;
+  font-size: 16px;
+  font-weight: 650;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+}
+
+.btn svg {
+  margin-right: 8px;
+}
+
+
+
+.form,
+.content {
+  width: 60%;
+  margin: 10 auto;
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group text-area,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 2px;
+  margin-bottom: 5px;
+  font-family: inherit;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.book {
+  background-color:#2e303a;
+  margin: 10px 0;
+  position: relative;
+  border: 0.5px solid;
+  border-color: #1f2028;
+}
+
+.book .close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  
+}
+
+
