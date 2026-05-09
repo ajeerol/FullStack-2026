@@ -81,12 +81,12 @@ h1, h2, h3 {
 }
 
 h2 {
-  margin-top: 5px;
+  margin-top: 25px;
   font-size: 20px;
 }
 
 h3 {
-  margin-top: 5px;
+  margin-top: 2px;
   font-size: 16px;
 }
 
@@ -168,7 +168,14 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  
+}
+
+
+.btn-purple {
+  background-color: #aa3bff;
+  color: white;
+  border: none;
+  justify-self: flex-end;
 }
 
 .btn svg {
@@ -204,21 +211,27 @@ h3 {
 }
 
 .book {
-  background-color:#2e303a;
+  background-color:#aa3bff;
   margin: 10px 0;
   position: relative;
-  border: 0.5px solid;
-  border-color: #1f2028;
+  border: none;
+  color:#f4f3ec;
 }
 
 .book .close {
   position: absolute;
   top: 10px;
-  right: 15px;
+  right: 10px;
   cursor: pointer;
   border: none;
   background: none;
-  
+  color: white;
 }
+
+.timeStamp{
+  margin-bottom: 10px;
+}
+
+
 
 

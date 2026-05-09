@@ -25,7 +25,7 @@ export function BookForm() {
         <section className='form'>
             <form onSubmit={onSubmit}>
                 <div className='form-group'>
-                    <label htmlFor='text'>The Name of the Book</label>
+                    <label htmlFor='text'>Title</label>
                     <input 
                         type='name'
                         name='name' 
@@ -33,7 +33,7 @@ export function BookForm() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}>
                     </input>
-                    <label htmlFor='text'>The Author of the Book</label>
+                    <label htmlFor='text'>Author</label>
                     <input 
                         type='author'
                         name='author' 
