@@ -22,8 +22,10 @@ export function Dashboard() {
     const { books, isLoading, isError, message } = useSelector((state : any) =>
     state.books)
 
+    // Filter books by search phrase
     const filteredBooks = books.filter((book: any) =>
-        book.name.toLowerCase().includes(searchPhrase.toLowerCase()));
+        book.name.toLowerCase().includes(searchPhrase.toLowerCase()) ||
+        book.author.toLowerCase().includes(searchPhrase.toLowerCase()));
 
     useEffect(() => {
 
