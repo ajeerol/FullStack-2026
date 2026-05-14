@@ -1,6 +1,6 @@
-# Full-Stack 2025-26, FITech/LUT course
+# Full-Stack 2025-26, FITech/LUT course project
 
-This repository includes practice work and the course project that are based on the materials and tutorials provided in the course.
+This project is based on the materials and tutorials provided in the course.
 
 ## How to run the project
 
